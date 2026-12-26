@@ -10,7 +10,7 @@ Windows용 Devin Desktop 한국어화 도구의 초기 버전입니다. 앱 바�
 2. Devin Desktop에서 `Ctrl+Shift+P` → `Configure Display Language` → 한국어(ko)를 선택한 후 재시작합니다.
 3. 언어팩을 제거하려면 표시 언어를 영어로 바꾼 후 같은 메뉴에서 `2`를 선택합니다.
 
-일반 설치 및 제거에는 Python과 Node.js가 필요하지 않습니다. 아직 Devin 전용 화면 번역은 완성되지 않았으며, 실제 Devin CLI 호환성은 테스트가 필요합니다.
+일반 설치 및 제거에는 Python과 Node.js가 필요하지 않습니다. Devin Desktop 1.126.0 설치에서 확인한 `devin-desktop.cmd`를 우선 탐색합니다. 아직 Devin 전용 화면 번역은 완성되지 않았으며, 실제 언어팩 설치 및 적용은 추가 테스트가 필요합니다.
 
 자동 설치에 실패하면 Devin의 Extensions에서 한국어 언어팩을 검색해 설치하거나 아래 고급 방식을 사용합니다.
 

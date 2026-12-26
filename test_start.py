@@ -45,3 +45,19 @@ class StartTest(unittest.TestCase):
         self.cli.write_text('@echo off\nexit /b 7\n', encoding='ascii')
         result = self.run_launcher('--install')
         self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+
+    def test_actual_desktop_cli_name_prioritized(self):
+        desktop = self.cli.with_name('devin-desktop.cmd')
+        desktop.write_text('@echo off\necho DESKTOP_CLI\nexit /b 0\n', encoding='ascii')
+        result = self.run_launcher('--install')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('DESKTOP_CLI', result.stdout)
+        self.assertNotIn('ARG1=', result.stdout)
+
+    def test_desktop_cli_in_nested_app_bin(self):
+        desktop = self.root / 'resources' / 'app' / 'bin' / 'devin-desktop.cmd'
+        desktop.parent.mkdir()
+        self.cli.rename(desktop)
+        result = self.run_launcher('--install')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('ARG1=--install-extension', result.stdout)

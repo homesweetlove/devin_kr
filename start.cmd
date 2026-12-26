@@ -76,7 +76,9 @@ goto finish
 
 :findCli
 if not exist "%root%\resources\app\product.json" exit /b 0
-if exist "%root%\bin\devin.cmd" set "cli=%root%\bin\devin.cmd"
+if exist "%root%\bin\devin-desktop.cmd" set "cli=%root%\bin\devin-desktop.cmd"
+if not defined cli if exist "%root%\resources\app\bin\devin-desktop.cmd" set "cli=%root%\resources\app\bin\devin-desktop.cmd"
+if not defined cli if exist "%root%\bin\devin.cmd" set "cli=%root%\bin\devin.cmd"
 if not defined cli if exist "%root%\bin\code.cmd" set "cli=%root%\bin\code.cmd"
 if not defined cli if exist "%root%\resources\app\bin\devin.cmd" set "cli=%root%\resources\app\bin\devin.cmd"
 if not defined cli if exist "%root%\resources\app\bin\code.cmd" set "cli=%root%\resources\app\bin\code.cmd"
