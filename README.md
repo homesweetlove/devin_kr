@@ -27,6 +27,14 @@ python discover.py --root 'C:\path\to\Devin' --output devin-scan.json
 
 보고서에서 확장 ID, `package.nls.json`의 문자열, 발견된 런타임 문자열 및 코어 리소스 목록을 확인할 수 있습니다. 손상되거나 지원 범위를 벗어난 리소스는 `warnings`를 확인하세요. 보고서에는 로컬 경로와 설치된 앱의 문자열이 들어갈 수 있으므로 공개 저장소에 올리지 마세요. 앱 바이너리, 인증 파일 또는 설치 설정은 변경하지 않습니다.
 
+Devin 자체 화면의 번역 키를 찾으려면 `core-scan.cmd`를 추가로 실행합니다. 코어 NLS의 모듈별 키와 메시지 배열을 대조해 Devin, Cognition, Windsurf 관련 항목 및 모듈 목록을 시간 정보가 붙은 별도 JSON으로 내보냅니다. 선택 범위를 조정할 수 있습니다.
+
+```powershell
+python core_scan.py --root 'C:\path\to\Devin' --match devin --match cognition
+```
+
+이 보고서 역시 로컬 분석용입니다. 원본 앱 리소스를 수정하거나 전체 앱 코드를 내보내지 않습니다. 현재 코어 번역팩의 Devin 실기 적용은 미검증입니다.
+
 ### 2. 번역 매핑 및 검사
 
 Devin 전용 번역은 실제 내장 확장의 ID와 NLS 키를 확인한 뒤 생성해야 합니다. `build.py`는 검증된 번역 매핑을 VS Code 호환 확장 소스로 변환합니다. 예제는 실제 Devin 키가 아닙니다. Python 3.9+ 및 VSIX 패키징용 Node.js가 필요합니다.

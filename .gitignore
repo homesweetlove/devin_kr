@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 devin-scan*.json
+devin-core-scan*.json
 mapping.json
 out/
 *.vsix
