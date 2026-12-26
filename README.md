@@ -2,7 +2,19 @@
 
 Windows용 Devin Desktop 한국어화 도구의 초기 버전입니다. 앱 바이너리나 인증 파일을 수정하지 않습니다.
 
-## 사용법
+## 사용법 — Windows
+
+[ZIP 다운로드](https://github.com/homesweetlove/devin_kr/archive/refs/heads/main.zip) 후 압축을 풀고 **`start.cmd`를 더블클릭**하세요.
+
+1. 메뉴에서 `1`을 선택하면 Microsoft 한국어 언어팩 설치를 시도합니다.
+2. Devin Desktop에서 `Ctrl+Shift+P` → `Configure Display Language` → 한국어(ko)를 선택한 후 재시작합니다.
+3. 언어팩을 제거하려면 표시 언어를 영어로 바꾼 후 같은 메뉴에서 `2`를 선택합니다.
+
+일반 설치 및 제거에는 Python과 Node.js가 필요하지 않습니다. 아직 Devin 전용 화면 번역은 완성되지 않았으며, 실제 Devin CLI 호환성은 테스트가 필요합니다.
+
+자동 설치에 실패하면 Devin의 Extensions에서 한국어 언어팩을 검색해 설치하거나 아래 고급 방식을 사용합니다.
+
+### 고급 설치 방식
 
 1. Devin Desktop의 Extensions에서 Microsoft 한국어 언어팩을 설치하거나, 아래 스크립트에 실제 Devin CLI 경로를 전달합니다.
 2. `Configure Display Language`에서 `ko`를 선택하고 재시작합니다.
